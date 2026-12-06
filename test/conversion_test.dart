@@ -61,8 +61,21 @@ void main() {
       ANGLE.minutes: 60,
       ANGLE.seconds: 3600,
       ANGLE.radians: 0.01745329252,
+      ANGLE.mils: 17.77777777777778,
+      ANGLE.grads: 1.1111111111111112,
     };
     runConversionTest(expectedResult, Angle());
+  });
+
+  test('Angle round trip: degree to mils and grads', () {
+    final angle = Angle();
+    angle.convert(ANGLE.degree, 1);
+    expect(angle.mils.value, closeTo(17.77777777777778, 1e-10));
+    expect(angle.grads.value, closeTo(1.1111111111111112, 1e-10));
+    angle.convert(ANGLE.mils, angle.mils.value);
+    expect(angle.degree.value, closeTo(1, 1e-10));
+    angle.convert(ANGLE.grads, angle.grads.value);
+    expect(angle.degree.value, closeTo(1, 1e-10));
   });
 
   group('Area conversion', () {
