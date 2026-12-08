@@ -35,6 +35,8 @@ void main() {
     runGetterTest(property.minutes, property.getUnit(ANGLE.minutes));
     runGetterTest(property.seconds, property.getUnit(ANGLE.seconds));
     runGetterTest(property.radians, property.getUnit(ANGLE.radians));
+    runGetterTest(property.mils, property.getUnit(ANGLE.mils));
+    runGetterTest(property.grads, property.getUnit(ANGLE.grads));
   });
 
   group('Area test', () {

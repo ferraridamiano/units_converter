@@ -9,6 +9,8 @@ enum ANGLE {
   minutes,
   seconds,
   radians,
+  mils,
+  grads,
 }
 
 class Angle extends DoubleProperty<ANGLE> {
@@ -31,6 +33,8 @@ class Angle extends DoubleProperty<ANGLE> {
             ANGLE.minutes: "'",
             ANGLE.seconds: "''",
             ANGLE.radians: 'rad',
+            ANGLE.mils: 'mil',
+            ANGLE.grads: 'grad',
           },
           conversionTree: ConversionNode(name: ANGLE.degree, children: [
             ConversionNode(
@@ -45,6 +49,14 @@ class Angle extends DoubleProperty<ANGLE> {
               coefficientProduct: 57.295779513,
               name: ANGLE.radians,
             ),
+            ConversionNode(
+              coefficientProduct: 0.05625,
+              name: ANGLE.mils,
+            ),
+            ConversionNode(
+              coefficientProduct: 0.9,
+              name: ANGLE.grads,
+            ),
           ]),
         );
 
@@ -52,4 +64,6 @@ class Angle extends DoubleProperty<ANGLE> {
   Unit get minutes => getUnit(ANGLE.minutes);
   Unit get seconds => getUnit(ANGLE.seconds);
   Unit get radians => getUnit(ANGLE.radians);
+  Unit get mils => getUnit(ANGLE.mils);
+  Unit get grads => getUnit(ANGLE.grads);
 }
