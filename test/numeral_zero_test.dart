@@ -9,4 +9,20 @@ void main() {
       }
     }
   });
+
+  test('large numbers do not overflow', () {
+    const hex = '10000000000000000';
+    const decimal = '18446744073709551616';
+    expect(
+      hex.convertFromTo(NUMERAL_SYSTEMS.hexadecimal, NUMERAL_SYSTEMS.decimal),
+      decimal,
+    );
+    expect(
+      decimal.convertFromTo(
+        NUMERAL_SYSTEMS.decimal,
+        NUMERAL_SYSTEMS.hexadecimal,
+      ),
+      hex,
+    );
+  });
 }
