@@ -177,7 +177,7 @@ String decToBase(String stringDec, int base) {
     digits.add(remainder >= 10 ? remainder + 55 : remainder + 48);
     dec = dec ~/ base;
   }
-  if (digits.isEmpty) return '';
+  if (digits.isEmpty) return '0';
   return String.fromCharCodes(digits.reversed);
 }
 
