@@ -169,16 +169,8 @@ String decToBase(String stringDec, int base) {
   var regExp = getBaseRegExp(10);
   if (!regExp.hasMatch(stringDec)) return '';
 
-  var dec = int.parse(stringDec);
-  var digits = <int>[];
-  while (dec > 0) {
-    final remainder = dec % base;
-    // '0'-'9' have code unit 48-57, 'A'-'F' have code unit 65-70
-    digits.add(remainder >= 10 ? remainder + 55 : remainder + 48);
-    dec = dec ~/ base;
-  }
-  if (digits.isEmpty) return '';
-  return String.fromCharCodes(digits.reversed);
+  // BigInt: an int would overflow on large inputs.
+  return BigInt.parse(stringDec).toRadixString(base).toUpperCase();
 }
 
 /// Convert [toBeConverted], the String representation of a value with a certain
@@ -191,23 +183,7 @@ String baseToDec(String toBeConverted, int base) {
 
   if (!regExp.hasMatch(toBeConverted)) return '';
 
-  int conversion = 0;
-  int len = toBeConverted.length;
-  for (int i = 0; i < len; i++) {
-    int unitCode = toBeConverted.codeUnitAt(i);
-    int digit;
-    if (unitCode >= 65 && unitCode <= 70) {
-      // from A to F
-      digit = unitCode - 55;
-    } else if (unitCode >= 48 && unitCode <= 57) {
-      // from 0 to 9
-      digit = unitCode - 48;
-    } else {
-      return '';
-    }
-    conversion = conversion * base + digit;
-  }
-  return conversion.toString();
+  return BigInt.parse(toBeConverted, radix: base).toString();
 }
 
 final RegExp _binaryRegExp = RegExp(r'^[0-1]+$');
